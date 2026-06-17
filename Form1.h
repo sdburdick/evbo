@@ -1513,6 +1513,7 @@ private: System::Windows::Forms::Button^  p1win;
 			this->FirstGrader->TabIndex = 99;
 			this->FirstGrader->TextAlign = System::Drawing::ContentAlignment::TopLeft;
 			this->FirstGrader->UseVisualStyleBackColor = false;
+			this->FirstGrader->Click += gcnew System::EventHandler(this, &Form1::z);
 			// 
 			// c3m
 			// 
@@ -2537,8 +2538,8 @@ private: System::Void slowToolStripMenuItem_Click(System::Object^  sender, Syste
 
 
 private: System::Void Form1_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
-	
-	
+
+
 	if (e->KeyCode == Keys::A)
 	{
 		FirstGrader->Image = Image::FromFile("Geese\\1st grader running.png");
@@ -2556,9 +2557,29 @@ private: System::Void Form1_KeyDown(System::Object^ sender, System::Windows::For
 			FirstGrader->Location.Y
 		);
 	}
+	if (e->KeyCode == Keys::W)
+	{
+		FirstGrader->Image = Image::FromFile("Geese\\1st grader running.png");
+		FirstGrader->Location = Point(
+			FirstGrader->Location.X,
+			FirstGrader->Location.Y - 10
+		);
+
+
+	}
+	if (e->KeyCode == Keys::S)
+	{
+		FirstGrader->Image = Image::FromFile("Geese\\1st grader running.png");
+		FirstGrader->Location = Point(
+			FirstGrader->Location.X,
+			FirstGrader->Location.Y + 10
+		);
+	}
 }
 private: System::Void Form1_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
 	FirstGrader->Image = Image::FromFile("Geese\\1st grader.png");
+}
+private: System::Void z(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 }
